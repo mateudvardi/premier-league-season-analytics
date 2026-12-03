@@ -4,6 +4,8 @@
 
 The 2024/25 Premier League analytics project is complete and ready to share. It covers all 20 teams and 380 completed fixtures, from API ingestion through an interactive Power BI report.
 
+The project was published to a [public GitHub repository](https://github.com/mateudvardi/premier-league-season-analytics) on 3 December 2026. All 24 files on `main` were verified against the prepared upload.
+
 - [Power BI report](../premier_league_2024_25_dashboard.pbix)
 - [Project README](../README.md) with the [dashboard screenshot](premier_league_dashboard.png)
 - [Engineering decisions](DECISIONS.md)
