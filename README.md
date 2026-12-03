@@ -22,6 +22,16 @@ The [Power BI report](premier_league_2024_25_dashboard.pbix) is available in the
 ## Reproduce the pipeline
 
 1. Install the Python packages `requests`, `psycopg[binary]`, and `dbt-postgres` in a virtual environment.
-2. Set `API_SPORTS_KEY` in your shell. From the repository root, create a `data` directory and run `python ingestion/fetch_fixtures.py` to generate the fixture snapshot.
+2. Create your own account in the [API-Football dashboard](https://dashboard.api-football.com/register). After signing in, go to **Account → My Access** and copy your API key. Keep it out of Git and use the same terminal for the commands below. The Python script reads the key from the `API_SPORTS_KEY` environment variable in that terminal.
+
+   From the folder containing this README, run these commands in **PowerShell**. Replace `paste-your-key-here` with your own API key.
+
+   ```powershell
+   $env:API_SPORTS_KEY = 'paste-your-key-here'
+   New-Item -ItemType Directory -Force data | Out-Null
+   python ingestion/fetch_fixtures.py
+   ```
+
+   The script saves the fixture snapshot to `data/fixtures_2024.json`. Set the variable again if you open a new terminal. An API key is only needed to fetch fixtures. You can view the screenshot or open the published Power BI report without one.
 3. Create the local `premier_league` PostgreSQL database and apply `sql/001_create_raw_fixtures.sql`. Run `python ingestion/load_fixtures.py` and enter the database password when prompted.
 4. Configure a local dbt PostgreSQL profile named `premier_league` for that database and set its schema to `analytics`. Run `dbt build --project-dir dbt`. The verified build created six views and passed 23 tests.
