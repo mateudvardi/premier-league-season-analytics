@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+dbt/logs/
+dbt/target/
+/logs/
+/.vscode/
+/data/fixtures_2024.json
+/github-upload/
